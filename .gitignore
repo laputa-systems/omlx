@@ -133,3 +133,5 @@ tq_batch_memory.md
 .claude/
 issues.md
 clusterPlan.md
+.mypy_cache/
+.ruff_cache/
