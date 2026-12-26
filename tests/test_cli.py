@@ -83,6 +83,21 @@ class TestCLIHelp:
         # Should show available commands
         assert "serve" in result.stdout.lower()
 
+    def test_main_help_ends_with_maintainer(self):
+        """Test main CLI help names who maintains this distribution."""
+        result = subprocess.run(
+            [sys.executable, "-m", "omlx.cli", "--help"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+        assert result.returncode == 0
+        footer = result.stdout[result.stdout.index("Maintained by") :].splitlines()
+        assert footer[0] == (
+            "Maintained by Joshua Li: https://github.com/laputa-systems/omlx"
+        )
+        assert footer[-1].endswith("/.agents/instructions/owned-tools.md")
+
     def test_main_version(self):
         """Test main CLI version output."""
         result = subprocess.run(
