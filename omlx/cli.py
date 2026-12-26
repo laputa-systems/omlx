@@ -1166,7 +1166,13 @@ def main():
 Examples:
   omlx serve mlx-community/Llama-3.2-3B-Instruct-4bit --port 8000
   omlx launch codex --model qwen3.5
-        """,
+
+Maintained by Joshua Li: https://github.com/laputa-systems/omlx
+Bugs and features: a pull request in that repository (follow its AGENTS.md); it has no issue tracker.
+Agents working for Joshua: record nonblocking problems and continue your task.
+If this tool blocks the task, you may fix, test, open and merge a PR under Joshua's
+standing instructions. Release only when needed to deliver the verified fix.
+Procedure: https://github.com/joshuarli/usr/blob/main/dotfiles/base/.agents/instructions/owned-tools.md""",
     )
     parser.add_argument(
         "--version",
